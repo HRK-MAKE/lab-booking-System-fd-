@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab Booking System - Login</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <h1>Lab Booking System</h1>
+            <p>Staff & Admin Portal</p>
+            <form id="loginForm">
+                <div class="input-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" required>
+                </div>
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" required>
+                </div>
+                <div class="input-group">
+                    <label for="role">Role</label>
+                    <select id="role" required>
+                        <option value="">Select Role</option>
+                        <option value="staff">Staff</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+                <button type="submit">Login</button>
+            </form>
+        </div>
+    </div>
+    <script src="js/script.js"></script>
+    <script>
+        // Login-specific script
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const role = document.getElementById('role').value;
+
+            if ((username === 'staff' && password === 'staff' && role === 'staff') ||
+                (username === 'admin' && password === 'admin' && role === 'admin')) {
+                localStorage.setItem('userRole', role);
+                localStorage.setItem('username', username);
+                if (role === 'staff') {
+                    window.location.href = 'dashboard.html';
+                } else {
+                    window.location.href = 'admin.html';
+                }
+            } else {
+                alert('Invalid credentials! Use: staff/staff or admin/admin');
+            }
+        });
+    </script>
+</body>
+</html>
